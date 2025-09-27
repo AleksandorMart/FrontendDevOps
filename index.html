@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиент-серверное приложение</title>
+</head>
+<body>
+    <div>
+        <input type="text" id="textInput" placeholder="Введите текст">
+        <button onclick="sendData()">Отправить</button>
+    </div>
+
+    <script>
+        async function sendData() {
+            const input = document.getElementById('textInput');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Введите текст!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ data: text })
+                });
+
+                if (response.ok) {
+                    alert('Данные успешно отправлены!');
+                    input.value = '';
+                } else {
+                    throw new Error('Ошибка сервера');
+                }
+            } catch (error) {
+                alert('Ошибка при отправке данных: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
